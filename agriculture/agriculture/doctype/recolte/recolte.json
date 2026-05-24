@@ -10,13 +10,12 @@
   "amended_from",
   "campagne",
   "date_debut",
-  "date_fin",
   "column_break_jojp",
-  "quantite_recolte",
-  "rendement",
-  "qualite",
+  "cout_total",
+  "date_fin",
+  "section_break_zvux",
+  "produits_recoltes",
   "section_break_apfb",
-  "warehouse",
   "observations"
  ],
  "fields": [
@@ -54,32 +53,6 @@
    "label": "Date Fin"
   },
   {
-   "fieldname": "quantite_recolte",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Quantit\u00e9 R\u00e9colt\u00e9e"
-  },
-  {
-   "fieldname": "rendement",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Rendement",
-   "read_only": 1
-  },
-  {
-   "fieldname": "qualite",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "label": "Qualit\u00e9",
-   "options": "Premium\nTr\u00e8s Bonne\nBonne\nMoyenne\nFaible\nD\u00e9class\u00e9e\nSemence\nMeuni\u00e8re\nFourrag\u00e8re\nHumide\nEndommag\u00e9e"
-  },
-  {
-   "fieldname": "warehouse",
-   "fieldtype": "Link",
-   "label": "Magasin Destination",
-   "options": "Warehouse"
-  },
-  {
    "fieldname": "column_break_jojp",
    "fieldtype": "Column Break"
   },
@@ -91,13 +64,29 @@
    "fieldname": "observations",
    "fieldtype": "Small Text",
    "label": "Observations"
+  },
+  {
+   "fieldname": "cout_total",
+   "fieldtype": "Currency",
+   "label": "Cout Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_zvux",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "produits_recoltes",
+   "fieldtype": "Table",
+   "label": "Produits r\u00e9colt\u00e9s",
+   "options": "Produits Recolte"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-05-24 15:04:09.435706",
+ "modified": "2026-05-24 21:17:38.363102",
  "modified_by": "Administrator",
  "module": "Agriculture",
  "name": "Recolte",
