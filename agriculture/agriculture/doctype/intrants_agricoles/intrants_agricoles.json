@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-05-23 10:30:25.838112",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "quantite",
+  "cout_unitaire",
+  "cout_total",
+  "warehouse"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Article",
+   "options": "Item"
+  },
+  {
+   "fieldname": "cout_unitaire",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cout unitaire"
+  },
+  {
+   "fieldname": "cout_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cout total"
+  },
+  {
+   "fieldname": "quantite",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Quantit\u00e9"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Magasin",
+   "options": "Warehouse"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-05-23 10:41:47.270451",
+ "modified_by": "Administrator",
+ "module": "Agriculture",
+ "name": "Intrants Agricoles",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

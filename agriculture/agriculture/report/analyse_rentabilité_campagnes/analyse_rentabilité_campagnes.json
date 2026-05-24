@@ -1,0 +1,29 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-05-24 01:50:17.907070",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-05-24 02:12:42.864431",
+ "modified_by": "Administrator",
+ "module": "Agriculture",
+ "name": "Analyse Rentabilit\u00e9 Campagnes",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT\r\n\r\n    c.name AS \"Campagne:Link/Campagne:180\",\r\n\r\n    c.culture AS \"Culture:Data:140\",\r\n\r\n    p.surface AS \"Surface (Ha):Float:140\",\r\n\r\n    -- =====================================================\r\n    -- Co\u00fbt forfaitaire\r\n    -- =====================================================\r\n\r\n    COALESCE(charges.cout_forfaitaire, 0)\r\n    AS \"Co\u00fbt Forfaitaire:Currency:160\",\r\n\r\n    -- =====================================================\r\n    -- Co\u00fbt intrants\r\n    -- =====================================================\r\n\r\n    COALESCE(intrants.cout_intrants, 0)\r\n    AS \"Co\u00fbt Intrants:Currency:160\",\r\n\r\n    -- =====================================================\r\n    -- Charges totales\r\n    -- =====================================================\r\n\r\n    (\r\n\r\n        COALESCE(charges.cout_forfaitaire, 0)\r\n\r\n        +\r\n\r\n        COALESCE(intrants.cout_intrants, 0)\r\n\r\n    )\r\n\r\n    AS \"Charges Totales:Currency:170\",\r\n\r\n    -- =====================================================\r\n    -- Co\u00fbt hectare\r\n    -- =====================================================\r\n\r\n    CASE\r\n\r\n        WHEN COALESCE(p.surface, 0) > 0\r\n\r\n        THEN\r\n\r\n            (\r\n\r\n                COALESCE(charges.cout_forfaitaire, 0)\r\n\r\n                +\r\n\r\n                COALESCE(intrants.cout_intrants, 0)\r\n\r\n            )\r\n\r\n            / p.surface\r\n\r\n        ELSE 0\r\n\r\n    END\r\n\r\n    AS \"Co\u00fbt/Hectare:Currency:150\"\r\n\r\nFROM `tabCampagne` c\r\n\r\n-- =====================================================\r\n-- Parcelle\r\n-- =====================================================\r\n\r\nLEFT JOIN `tabParcelle` p\r\n\r\nON p.name = c.parcelle\r\n\r\n-- =====================================================\r\n-- Co\u00fbt forfaitaire\r\n-- =====================================================\r\n\r\nLEFT JOIN (\r\n\r\n    SELECT\r\n\r\n        campagne,\r\n\r\n        SUM(cout_forfaitaire)\r\n        AS cout_forfaitaire\r\n\r\n    FROM `tabTravail Agricole`\r\n\r\n    WHERE docstatus = 1\r\n\r\n    GROUP BY campagne\r\n\r\n) charges\r\n\r\nON charges.campagne = c.name\r\n\r\n-- =====================================================\r\n-- Co\u00fbt intrants agricoles\r\n-- =====================================================\r\n\r\nLEFT JOIN (\r\n\r\n    SELECT\r\n\r\n        ta.campagne,\r\n\r\n        SUM(\r\n\r\n            ia.quantite\r\n            *\r\n            ia.cout_unitaire\r\n\r\n        ) AS cout_intrants\r\n\r\n    FROM `tabIntrants Agricoles` ia\r\n\r\n    INNER JOIN `tabTravail Agricole` ta\r\n\r\n        ON ta.name = ia.parent\r\n\r\n    WHERE ta.docstatus = 1\r\n\r\n    GROUP BY ta.campagne\r\n\r\n) intrants\r\n\r\nON intrants.campagne = c.name\r\n\r\nORDER BY c.creation DESC",
+ "ref_doctype": "Campagne",
+ "report_name": "Analyse Rentabilit\u00e9 Campagnes",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "timeout": 0
+}

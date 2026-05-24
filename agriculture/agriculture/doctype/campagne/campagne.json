@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "CAM.-.YYYY.-.###",
+ "creation": "2026-05-20 15:56:22.961387",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_zgig",
+  "company",
+  "parcelle",
+  "culture",
+  "cout_total_charges",
+  "column_break_pvsa",
+  "date_d\u00e9but",
+  "date_r\u00e9colte_pr\u00e9vue",
+  "statut"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_zgig",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "parcelle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Parcelle",
+   "options": "Parcelle"
+  },
+  {
+   "fieldname": "culture",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Culture",
+   "options": "Culture"
+  },
+  {
+   "fieldname": "date_d\u00e9but",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date D\u00e9but"
+  },
+  {
+   "fieldname": "date_r\u00e9colte_pr\u00e9vue",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date R\u00e9colte Pr\u00e9vue"
+  },
+  {
+   "fieldname": "statut",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Statut",
+   "options": "Brouillon\nPr\u00e9paration\nSemis\nCroissance\nR\u00e9colte\nCl\u00f4tur\u00e9e"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Ferme",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_break_pvsa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cout_total_charges",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Co\u00fbt Total Charges",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-24 01:23:20.091824",
+ "modified_by": "Administrator",
+ "module": "Agriculture",
+ "name": "Campagne",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
