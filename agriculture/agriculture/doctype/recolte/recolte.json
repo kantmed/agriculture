@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "REC.-.YYYY.-.###",
+ "creation": "2026-05-24 14:28:45.901871",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_7rfy",
+  "amended_from",
+  "campagne",
+  "date_debut",
+  "date_fin",
+  "column_break_jojp",
+  "quantite_recolte",
+  "rendement",
+  "qualite",
+  "section_break_apfb",
+  "warehouse",
+  "observations"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_7rfy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Recolte",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "campagne",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Campagne",
+   "options": "Campagne"
+  },
+  {
+   "fieldname": "date_debut",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date debut"
+  },
+  {
+   "fieldname": "date_fin",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date Fin"
+  },
+  {
+   "fieldname": "quantite_recolte",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Quantit\u00e9 R\u00e9colt\u00e9e"
+  },
+  {
+   "fieldname": "rendement",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rendement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qualite",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Qualit\u00e9",
+   "options": "Premium\nTr\u00e8s Bonne\nBonne\nMoyenne\nFaible\nD\u00e9class\u00e9e\nSemence\nMeuni\u00e8re\nFourrag\u00e8re\nHumide\nEndommag\u00e9e"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Magasin Destination",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "column_break_jojp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_apfb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "observations",
+   "fieldtype": "Small Text",
+   "label": "Observations"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-05-24 15:04:09.435706",
+ "modified_by": "Administrator",
+ "module": "Agriculture",
+ "name": "Recolte",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
